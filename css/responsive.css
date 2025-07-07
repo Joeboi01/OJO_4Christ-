@@ -1,0 +1,231 @@
+/* css/responsive.css - Custom Responsive Styles for Frontend */
+
+/* General Mobile First Principles:
+   - Base styles in style.css are often for mobile.
+   - Use min-width media queries to add complexity for larger screens.
+*/
+
+/* Example: Adjust container padding for smaller screens */
+.container {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Header Adjustments */
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* For mobile nav positioning */
+}
+
+.main-navigation {
+    display: none; /* Hidden by default on mobile */
+    position: absolute;
+    top: 100%; /* Position below the header */
+    left: 0;
+    right: 0;
+    background-color: #333; /* Dark background for mobile nav */
+    z-index: 1000;
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.main-navigation.active { /* Class added by JS to show nav */
+    display: block;
+}
+
+.main-navigation ul {
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+}
+
+.main-navigation ul li {
+    width: 100%;
+    text-align: center;
+    margin: 0; /* Reset horizontal margins */
+}
+
+.main-navigation ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #fff; /* White text for mobile nav links */
+    border-bottom: 1px solid #444; /* Separator */
+}
+.main-navigation ul li:last-child a {
+    border-bottom: none;
+}
+.main-navigation ul li a:hover,
+.main-navigation ul li a.active {
+    background-color: #007bff; /* Primary color for hover/active */
+    color: #fff;
+}
+
+
+.mobile-nav-toggle {
+    display: block; /* Show toggle on mobile */
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #333; /* Or your header text color */
+    cursor: pointer;
+    padding: 5px;
+}
+.site-header .header-actions {
+    display: none; /* Example: hide complex actions on mobile initially */
+}
+
+
+/* Hero Section Search Form */
+.property-search-form .form-row {
+    flex-direction: column;
+}
+.property-search-form .form-group {
+    width: 100%;
+    margin-bottom: 10px;
+}
+.property-search-form .form-group:last-child {
+    margin-bottom: 0;
+}
+.property-search-form .form-group button {
+    width: 100%;
+}
+
+
+/* Property Grid */
+/* style.css might have: .property-grid { display: grid; grid-template-columns: 1fr; gap: 20px; } */
+/* This is mobile first, so 1 column by default. properties.php has more complex grid definitions */
+
+
+/* Filters Sidebar on properties.php */
+/* By default, it will be full width (col-lg-3, col-md-4 become 100% on smaller screens) */
+/* No specific responsive styles needed if using a column-drop approach */
+
+
+/* Footer Widgets */
+.footer-widgets-area {
+    display: flex;
+    flex-direction: column; /* Stack widgets on mobile */
+    gap: 20px;
+}
+.footer-widget {
+    width: 100%; /* Full width for each widget on mobile */
+    margin-bottom: 20px;
+}
+
+
+/* --- Tablet and Larger Screens (min-width: 768px) --- */
+@media (min-width: 768px) {
+    .main-navigation {
+        display: block; /* Show nav inline */
+        position: static; /* Reset mobile positioning */
+        background-color: transparent;
+        padding: 0;
+        box-shadow: none;
+    }
+    .main-navigation ul {
+        flex-direction: row; /* Align links horizontally */
+    }
+    .main-navigation ul li {
+        width: auto; /* Auto width for list items */
+        text-align: left;
+        margin-left: 15px; /* Spacing between links */
+    }
+    .main-navigation ul li:first-child {
+        margin-left: 0;
+    }
+    .main-navigation ul li a {
+        padding: 10px 5px; /* Adjust padding for desktop */
+        color: #333; /* Reset color for desktop */
+        border-bottom: none;
+    }
+     .main-navigation ul li a:hover,
+    .main-navigation ul li a.active {
+        background-color: transparent;
+        color: #007bff; /* Primary color for hover/active on desktop */
+        /* Or add a border-bottom effect */
+    }
+
+    .mobile-nav-toggle {
+        display: none; /* Hide toggle on larger screens */
+    }
+    .site-header .header-actions {
+        display: block; /* Show header actions */
+    }
+
+    /* Hero Search Form - more inline */
+    .property-search-form .form-row {
+        flex-direction: row;
+        flex-wrap: wrap; /* Allow wrapping if too many items */
+        align-items: flex-end; /* Align items to bottom if they have different heights */
+    }
+    .property-search-form .form-group {
+        flex: 1 1 auto; /* Allow items to grow and shrink */
+        margin-right: 10px;
+        margin-bottom: 0; /* Reset bottom margin */
+    }
+    .property-search-form .form-group:last-child {
+        margin-right: 0;
+    }
+    .property-search-form .form-group button {
+        width: auto; /* Auto width for button */
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+
+    /* Property Grid on properties.php (already handled by inline styles there, but could be here) */
+    /* .property-grid { grid-template-columns: repeat(2, 1fr); } */
+
+    /* Footer Widgets */
+    .footer-widgets-area {
+        flex-direction: row; /* Widgets side-by-side */
+        flex-wrap: wrap; /* Allow wrapping */
+        justify-content: space-between;
+    }
+    .footer-widget {
+        /* Example: 2 widgets per row on tablet */
+        width: calc(50% - 15px); /* Adjust for gap */
+        margin-bottom: 30px;
+    }
+}
+
+
+/* --- Desktop Screens (min-width: 992px) --- */
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px; /* Or 1140px, etc. depending on design */
+    }
+    .main-navigation ul li {
+        margin-left: 20px;
+    }
+    .main-navigation ul li a {
+        padding: 15px 5px;
+    }
+
+    /* Property Grid on properties.php */
+    /* .property-grid { grid-template-columns: repeat(3, 1fr); } */
+    /* This is already handled by inline styles in properties.php, which is more specific */
+
+
+    /* Footer Widgets */
+    .footer-widget {
+        /* Example: 4 widgets per row on desktop */
+        width: calc(25% - 20px); /* Adjust for gap */
+    }
+    .footer-widget:nth-child(2n) { /* Reset margin for 4-column layout */
+        /* margin-right: 20px; */
+    }
+     .footer-widget:last-child {
+        /* margin-right: 0; */
+    }
+}
+
+/* --- Larger Desktop Screens (min-width: 1200px) --- */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px; /* Or your preferred max width */
+    }
+    /* Any specific styles for very large screens */
+}
