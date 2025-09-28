@@ -1,0 +1,95 @@
+/* Measurements Header */
+.measurements-header {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Gender Toggle */
+.gender-toggle {
+    margin-bottom: 20px;
+}
+
+.gender-toggle .toggle-switch {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.gender-toggle button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background-color: #f2f2f2;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.gender-toggle button.active {
+    background-color: #337ab7;
+    color: white;
+}
+
+/* Measurement Form */
+.measurement-form h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.measurement-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.measurement-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Submit Button */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: #4cae4c;
+}
+
+/* Responsive Grid */
+@media (max-width: 480px) {
+    .measurement-form .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

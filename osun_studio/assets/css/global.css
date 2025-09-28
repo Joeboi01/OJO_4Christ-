@@ -1,0 +1,120 @@
+/* Basic Reset & Font */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    padding-bottom: 70px; /* Space for the bottom navbar */
+}
+
+.container {
+    padding: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Bottom Navbar */
+.bottom-navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    display: flex;
+    justify-content: space-around;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.bottom-navbar a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    text-decoration: none;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s;
+}
+
+.bottom-navbar a i {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.bottom-navbar a span {
+    font-size: 12px;
+}
+
+.bottom-navbar a.active,
+.bottom-navbar a:hover {
+    color: #337ab7;
+}
+
+/* General Form Styling */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Important for padding and width to work together */
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #337ab7;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background-color: #337ab7;
+}
+
+.btn-primary:hover {
+    background-color: #286090;
+}
+
+.btn-success {
+    background-color: #5cb85c;
+}
+
+.btn-success:hover {
+    background-color: #4cae4c;
+}
+
+/* Responsive Tablet Optimizations */
+@media (min-width: 768px) {
+    .container {
+        padding: 30px;
+    }
+
+    .bottom-navbar {
+        /* On tablets, you might want a sidebar instead, but for now, we'll just make the bottom bar more spacious */
+        padding: 5px 0;
+    }
+
+    .bottom-navbar a i {
+        font-size: 28px;
+    }
+
+    .bottom-navbar a span {
+        font-size: 14px;
+    }
+}
